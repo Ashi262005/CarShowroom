@@ -1,0 +1,188 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1>Admin Dashboard</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        <a href="{% url 'add_car' %}" class="btn btn-success me-2">
+            <i class="bi bi-plus-circle"></i> Add New Car
+        </a>
+        <a href="{% url 'inquiries_list' %}" class="btn btn-info">
+            <i class="bi bi-envelope"></i> Inquiries
+            {% if pending_inquiries %}
+            <span class="badge bg-warning">{{ pending_inquiries }}</span>
+            {% endif %}
+        </a>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card bg-primary text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ total_cars }}</h4>
+                        <p class="mb-0">Total Cars</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-car-front-fill fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-warning text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ pending_inquiries }}</h4>
+                        <p class="mb-0">Pending Inquiries</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-envelope-fill fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card bg-success text-white">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4>{{ page_obj.paginator.count }}</h4>
+                        <p class="mb-0">Available Cars</p>
+                    </div>
+                    <div class="align-self-center">
+                        <i class="bi bi-check-circle-fill fa-2x"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Inquiries -->
+{% if recent_inquiries %}
+<div class="card mb-4">
+    <div class="card-header">
+        <h5 class="mb-0">Recent Inquiries</h5>
+    </div>
+    <div class="card-body">
+        {% for inquiry in recent_inquiries %}
+        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+            <div>
+                <strong>{{ inquiry.name }}</strong> - {{ inquiry.car.name }}
+                <small class="text-muted d-block">{{ inquiry.created_at|timesince }} ago</small>
+            </div>
+            <span class="badge bg-warning">{{ inquiry.status|title }}</span>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Car Inventory -->
+<div class="card shadow-sm">
+    <div class="card-header bg-secondary text-white">
+        <h5 class="mb-0">Car Inventory</h5>
+    </div>
+    <div class="card-body">
+        {% if page_obj %}
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Brand</th>
+                        <th>Name</th>
+                        <th>Model</th>
+                        <th>Year</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for car in page_obj %}
+                    <tr>
+                        <td>
+                            {% if car.image %}
+                            <img src="{{ car.image.url }}" alt="{{ car.name }}" style="width: 80px; height: 60px; object-fit: cover; border-radius: 5px;">
+                            {% else %}
+                            <img src="{% static 'images/default-car.jpg' %}" alt="No image" style="width: 80px; height: 60px; object-fit: cover; border-radius: 5px;">
+                            {% endif %}
+                        </td>
+                        <td>{{ car.brand }}</td>
+                        <td>{{ car.name }}</td>
+                        <td>{{ car.model }}</td>
+                        <td>{{ car.year }}</td>
+                        <td>${{ car.price|floatformat:2 }}</td>
+                        <td>
+                            {% if car.is_available %}
+                            <span class="badge bg-success">Available</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Unavailable</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="{% url 'car_detail' car.id %}" class="btn btn-sm btn-outline-info" title="View">
+                                    <i class="bi bi-eye"></i>
+                                </a>
+                                <a href="{% url 'edit_car' car.id %}" class="btn btn-sm btn-outline-primary" title="Edit">
+                                    <i class="bi bi-pencil"></i>
+                                </a>
+                                <a href="{% url 'delete_car' car.id %}" class="btn btn-sm btn-outline-danger" title="Delete">
+                                    <i class="bi bi-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Pagination -->
+        {% if page_obj.has_other_pages %}
+        <nav aria-label="Page navigation" class="mt-3">
+            <ul class="pagination justify-content-center">
+                {% if page_obj.has_previous %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page=1">&laquo; First</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                    </li>
+                {% endif %}
+                
+                <li class="page-item active">
+                    <span class="page-link">{{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+                </li>
+                
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                    </li>
+                    <li class="page-item">
+                        <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}">Last &raquo;</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </nav>
+        {% endif %}
+        {% else %}
+        <div class="alert alert-info text-center">
+            <i class="bi bi-info-circle"></i> No cars in inventory. Add your first car to get started.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

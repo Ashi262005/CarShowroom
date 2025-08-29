@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Static Files Test</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        body { margin: 20px; font-family: Arial, sans-serif; }
+        .test-box { 
+            padding: 20px; 
+            margin: 20px 0; 
+            border: 2px solid #ccc; 
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <h1>Static Files Test</h1>
+    <div class="test-box">
+        <h2>CSS Test</h2>
+        <p>If your CSS is loading, you should see styled elements below:</p>
+        <div class="card">
+            <div class="card-header">
+                <h3>Test Card</h3>
+            </div>
+            <div class="card-body">
+                <p>This should be styled with your custom CSS.</p>
+                <button class="btn btn-primary">Test Button</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-box">
+        <h2>Static URL Debug</h2>
+        <p>Static URL: {% static 'css/style.css' %}</p>
+        <p>Check browser console for any 404 errors.</p>
+    </div>
+</body>
+</html>

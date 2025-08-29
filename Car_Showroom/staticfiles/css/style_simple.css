@@ -1,0 +1,117 @@
+/* Simplified CSS without variables for testing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+    color: #ffffff;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Navbar Styles */
+.navbar {
+    background: linear-gradient(90deg, #000000 0%, #004db3 100%) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid #0066ff;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.8rem;
+    color: #fff !important;
+    text-shadow: 0 0 10px #0066ff;
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    transition: all 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #3385ff !important;
+    text-shadow: 0 0 8px #0066ff;
+}
+
+/* Cards */
+.card {
+    background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+    border: 1px solid #0066ff;
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0, 102, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(0, 102, 255, 0.3);
+}
+
+.card-header {
+    background: linear-gradient(90deg, #0066ff, #004db3) !important;
+    border-bottom: 2px solid #3385ff;
+    border-radius: 15px 15px 0 0 !important;
+}
+
+/* Buttons */
+.btn-primary {
+    background: linear-gradient(45deg, #0066ff, #3385ff);
+    border: none;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(45deg, #004db3, #0066ff);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 102, 255, 0.5);
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(rgba(0, 0, 0, 0.493), rgba(0, 14, 34, 0.63)), 
+                url('Car_Showroom/static/images/default-car.jpg');
+    background-size: cover;
+    background-position: center;
+    border-radius: 20px;
+}
+
+/* Footer */
+footer {
+    background: linear-gradient(135deg, #000000 0%, #004db3 100%);
+    border-top: 3px solid #0066ff;
+}
+
+/* Form Controls */
+.form-control {
+    background: #2d2d2d;
+    border: 2px solid #404040;
+    color: #ffffff;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus {
+    background: #1a1a1a;
+    border-color: #0066ff;
+    box-shadow: 0 0 15px rgba(0, 102, 255, 0.3);
+    color: #ffffff;
+}
+
+.form-control::placeholder {
+    color: #cccccc;
+}
+
+/* Test styles */
+.test-card {
+    background: #2d2d2d;
+    border: 2px solid #0066ff;
+    color: #ffffff;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 15px;
+}

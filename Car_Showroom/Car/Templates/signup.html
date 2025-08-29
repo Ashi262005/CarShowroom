@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .signup-card {
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 102, 255, 0.3);
+        animation: fadeInUp 0.8s ease-out;
+        background: linear-gradient(145deg, var(--medium-gray), var(--dark-gray));
+    }
+    .signup-card .card-header {
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        background: linear-gradient(90deg, var(--primary-blue), var(--dark-blue)) !important;
+    }
+    .form-control {
+        font-size: 1.1rem;
+        padding: 0.75rem 1.25rem;
+        border-radius: 15px;
+    }
+    .btn-primary {
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+    }
+</style>
+<div class="container ">
+    <div class="row justify-content-center align-items-center ">
+        <div class="col-lg-5 mb-4 mb-lg-0">
+            <div class="card signup-card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-4">
+                    <h2 class="mb-0">Create Account</h2>
+                </div>
+                <div class="card-body p-4">
+                    <form method="POST" autocomplete="off">
+                        {% csrf_token %}
+                        {% if form.errors %}
+                        <div class="alert alert-danger">
+                            {% for field, errors in form.errors.items %}
+                                {% for error in errors %}
+                                    {{ error }}<br>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" class="form-control rounded-pill" id="username" name="username" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control rounded-pill" id="email" name="email" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password1" class="form-label">Password</label>
+                            <input type="password" class="form-control rounded-pill" id="password1" name="password1" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password2" class="form-label">Confirm Password</label>
+                            <input type="password" class="form-control rounded-pill" id="password2" name="password2" required>
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg rounded-pill">Sign Up</button>
+                        </div>
+                    </form>
+                    <hr>
+                    <div class="text-center">
+                        <p class="mb-2">Already have an account?</p>
+                        <a href="{% url 'login' %}" class="text-primary fw-bold">Login</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

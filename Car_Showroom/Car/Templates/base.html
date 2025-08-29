@@ -1,0 +1,168 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Car Showroom</title>
+    <link rel="icon" href="data:image/webp;base64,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">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark w-100">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'home' %}">
+                <i class="bi bi-car-front-fill me-2"></i> 
+                <span class="brand-text">Real Toys</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'home' %}">
+                            <i class="bi bi-house-door"></i> <em>Home</em>
+                        </a>
+                    </li>
+                    {% if user.is_staff %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-speedometer2"></i> <em>Admin</em>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{% url 'admin_dashboard' %}"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
+                            <li><a class="dropdown-item" href="{% url 'add_car' %}"><i class="bi bi-plus-circle"></i> Add Car</a></li>
+                            <li><a class="dropdown-item" href="{% url 'inquiries_list' %}"><i class="bi bi-envelope"></i> Inquiries</a></li>
+                        </ul>
+                    </li>
+                    {% endif %}
+                </ul>
+                <ul class="navbar-nav mb-2 mb-lg-0">
+                    {% if user.is_authenticated %}
+                    <li class="nav-item d-flex align-items-center">
+                        <span class="nav-link">
+                            <i class="bi bi-person-circle"></i> Welcome, <strong>{{ user.username }}</strong>
+                        </span>
+                    </li>
+                    <li class="nav-item">
+                        <form action="{% url 'logout' %}" method="post" class="d-inline">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline-light btn-sm">
+                                <i class="bi bi-box-arrow-right"></i> Logout
+                            </button>
+                        </form>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'login' %}">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'signup' %}">
+                            <i class="bi bi-person-plus"></i> Sign Up
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+                    <i class="bi bi-info-circle-fill me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="text-white py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-primary mb-3">
+                        <i class="bi bi-car-front-fill me-2"></i>Real Toys
+                    </h5>
+                    <p class="text-light">Your trusted partner in finding the perfect vehicle. Quality cars, exceptional service.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-primary me-3"><i class="bi bi-facebook fs-4"></i></a>
+                        <a href="#" class="text-primary me-3"><i class="bi bi-twitter fs-4"></i></a>
+                        <a href="#" class="text-primary me-3"><i class="bi bi-instagram fs-4"></i></a>
+                        <a href="#" class="text-primary"><i class="bi bi-linkedin fs-4"></i></a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="text-primary mb-3">Quick Links</h6>
+                    <div class="footer-links">
+                        <a href="{% url 'home' %}" class="d-block mb-2">
+                            <i class="bi bi-house-door me-2"></i>Home
+                        </a>
+                        <a href="#" class="d-block mb-2">
+                            <i class="bi bi-info-circle me-2"></i>About Us
+                        </a>
+                        <a href="#" class="d-block mb-2">
+                            <i class="bi bi-envelope me-2"></i>Contact
+                        </a>
+                        <a href="#" class="d-block mb-2">
+                            <i class="bi bi-shield-check me-2"></i>Privacy Policy
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <h6 class="text-primary mb-3">Contact Info</h6>
+                    <div class="contact-info">
+                        <p class="mb-2">
+                            <i class="bi bi-geo-alt-fill text-primary me-2"></i>
+                            123 Car Street, Auto City, AC 12345
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-telephone-fill text-primary me-2"></i>
+                            +1 (555) 123-4567
+                        </p>
+                        <p class="mb-2">
+                            <i class="bi bi-envelope-fill text-primary me-2"></i>
+                            info@realtoys.com
+                        </p>
+                        <p class="mb-0">
+                            <i class="bi bi-clock-fill text-primary me-2"></i>
+                            Mon-Sat: 9AM-7PM
+                        </p>
+                    </div>
+                </div>
+            </div>
+            <hr class="border-primary my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; {{ now|date:"Y" }} Real Toys Car Showroom. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0">Made with <i class="bi bi-heart-fill text-danger"></i> for car enthusiasts</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+
+
+
+
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

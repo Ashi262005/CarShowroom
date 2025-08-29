@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-center align-items-center" style="min-height: 60vh;">
+    <div class="card shadow-lg p-4" style="max-width: 450px;">
+        <div class="text-center">
+            <svg width="60" height="60" fill="#28a745" class="mb-3" viewBox="0 0 16 16">
+                <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM7 11.414l5.207-5.207-1.414-1.414L7 8.586 5.207 6.793 3.793 8.207 7 11.414z"/>
+            </svg>
+            <h3 class="mb-2 text-success">Inquiry Sent!</h3>
+            <p class="mb-3">Thank you for your interest in <strong>{{ car.name }}</strong>.<br>
+            We'll get back to you soon.</p>
+            <a href="/" class="btn btn-success btn-block mt-2">Return to Home</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

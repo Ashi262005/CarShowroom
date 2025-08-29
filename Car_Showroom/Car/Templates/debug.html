@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Debug Static Files</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .debug-info { background: #f0f0f0; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .success { background: #d4edda; color: #155724; }
+        .error { background: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+    <h1>Static Files Debug</h1>
+    
+    <div class="debug-info">
+        <h3>Static URLs:</h3>
+        <p><strong>STATIC_URL:</strong> {{ STATIC_URL }}</p>
+        <p><strong>CSS File URL:</strong> {% static 'css/style_simple.css' %}</p>
+        <p><strong>Original CSS File URL:</strong> {% static 'css/style.css' %}</p>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Test Elements:</h3>
+        <div class="card test-card">
+            <div class="card-header">
+                <h4>Test Card Header</h4>
+            </div>
+            <div class="card-body">
+                <p>This should be styled if CSS is loading.</p>
+                <button class="btn btn-primary">Test Button</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="debug-info">
+        <h3>Instructions:</h3>
+        <ol>
+            <li>Check browser developer tools (F12)</li>
+            <li>Go to Network tab</li>
+            <li>Refresh page</li>
+            <li>Look for CSS file requests and their status codes</li>
+            <li>If you see 404 errors, the static files aren't being served correctly</li>
+        </ol>
+    </div>
+    
+    <link rel="stylesheet" href="{% static 'css/style_simple.css' %}">
+</body>
+</html>

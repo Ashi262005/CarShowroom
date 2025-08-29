@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-3">
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card shadow-sm mb-4">
+                {% if car.image %}
+                <img src="{{ car.image.url }}" class="card-img-top" alt="{{ car.name }}">
+                {% else %}
+                <img src="{% static 'images/default-car.jpg' %}" class="card-img-top" alt="No image available">
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title">{{ car.brand }} {{ car.name }}</h2>
+                    <hr>
+                    <div class="row mb-3">
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Model:</strong></p>
+                            <p>{{ car.model }}</p>
+                        </div>
+                        <div class="col-6">
+                            <p class="mb-1"><strong>Year:</strong></p>
+                            <p>{{ car.year }}</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <p class="mb-1"><strong>Price:</strong></p>
+                        <h4 class="text-primary">${{ car.price|floatformat:2 }}</h4>
+                    </div>
+                    <div class="mb-4">
+                        <p class="mb-1"><strong>Description:</strong></p>
+                        <p>{{ car.description }}</p>
+                    </div>
+                    
+                    {% if user.is_staff %}
+                    <div class="d-flex gap-2">
+                        <a href="{% url 'edit_car' car.id %}" class="btn btn-success">
+                            <i class="bi bi-pencil"></i> Edit Car
+                        </a>
+                        <a href="{% url 'delete_car' car.id %}" class="btn btn-danger">
+                            <i class="bi bi-trash"></i> Delete
+                        </a>
+                    </div>
+                    {% else %}
+                    {% if car.is_available %}
+                    <button class="btn btn-primary w-100" data-bs-toggle="modal" data-bs-target="#inquiryModal">
+                        <i class="bi bi-envelope"></i> Send Inquiry
+                    </button>
+                    {% else %}
+                    <div class="alert alert-warning">
+                        <i class="bi bi-exclamation-triangle"></i> This car is currently unavailable.
+                    </div>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Related Cars Section -->
+{% if related_cars %}
+<div class="container mt-5">
+    <h3>Similar Cars</h3>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for related_car in related_cars %}
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                {% if related_car.image %}
+                <img src="{{ related_car.image.url }}" class="card-img-top" alt="{{ related_car.name }}" style="height: 150px; object-fit: cover;">
+                {% else %}
+                <img src="{% static 'images/default-car.jpg' %}" class="card-img-top" alt="No image" style="height: 150px; object-fit: cover;">
+                {% endif %}
+                <div class="card-body">
+                    <h6 class="card-title">{{ related_car.brand }} {{ related_car.name }}</h6>
+                    <p class="card-text text-muted small">{{ related_car.model }} • {{ related_car.year }}</p>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="h6 text-primary">${{ related_car.price|floatformat:2 }}</span>
+                        <a href="{% url 'car_detail' related_car.id %}" class="btn btn-sm btn-outline-primary">View</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<!-- Inquiry Modal -->
+<div class="modal fade" id="inquiryModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Inquiry about {{ car.brand }} {{ car.name }}</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form method="POST" action="{% url 'car_detail' car.id %}">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <div class="d-grid gap-2 mt-3">
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Auto-fill name and email if user is logged in
+    document.addEventListener('DOMContentLoaded', function() {
+        const inquiryModal = document.getElementById('inquiryModal');
+        if (inquiryModal) {
+            inquiryModal.addEventListener('show.bs.modal', function() {
+                var isAuthenticated = '{{ user.is_authenticated|yesno:"true,false"|lower }}';
+                if (isAuthenticated) {
+                    document.getElementById('id_name').value = "{{ user.username|escapejs }}";
+                    document.getElementById('id_email').value = "{{ user.email|escapejs }}";
+                }
+            });
+        }
+    });
+</script>
+{% endblock %}
